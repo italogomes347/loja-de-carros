@@ -2,6 +2,31 @@ body {
     background-color: #000000;
     color: #ffffff;
     padding-top: 100px;
+    margin: 0;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+html,
+body,
+div,
+header,
+nav,
+main,
+h1,
+h2,
+h3,
+p,
+span,
+a,
+ul,
+ol,
+li,
+pre,
+code {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
 }
 
 .header-premium {
@@ -67,22 +92,50 @@ body {
 .nav-luxo .cta-faq-nav {
     border: 1px solid rgba(255, 255, 255, 0.2);
     padding: 10px 22px;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-luxo .cta-faq-nav:hover {
+    border-color: #ffffff;
+    background-color: #ffffff;
+    color: #000000;
 }
 
 .banner-notificacao-fina {
     background-color: #0d0d0d;
-    padding: 15px 6%;
     border-bottom: 1px solid #222222;
-    color: #8f8f8f;
+    padding: 12px 6%;
     font-size: 0.85rem;
-    font-weight: 300;
+    color: #b0b0b0;
 }
 
 .bloco-sobre-root {
-    padding: 100px 6%;
-    opacity: 0;
-    transform: translateY(20px);
-    animation: surgimentoSuaveGrade 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    padding: 60px 6% 100px 6%;
+}
+
+.intro-secao-texto {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 40px;
+    border-bottom: 1px solid #222222;
+    padding-bottom: 20px;
+}
+
+.titulo-galeria-luxo {
+    font-size: 2.5rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.contador-vendas {
+    font-family: monospace;
+    font-size: 0.85rem;
+    color: #8f8f8f;
+    letter-spacing: 2px;
+    text-transform: uppercase;
 }
 
 .layout-assimetrico-sobre {
@@ -98,6 +151,7 @@ body {
     font-weight: 300;
     letter-spacing: -1px;
     margin-bottom: 40px;
+    margin-top: 0;
 }
 
 .paragrafos-sobre p {
@@ -113,64 +167,57 @@ body {
     width: 100%;
     height: 480px;
     overflow: hidden;
-    border: 1px solid #222222;
+   
+    background-color: #050505;
 }
 
-.moldura-imagem-luxo img {
+.moldura-imagem-luxo img.imagem-flutuante {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transform: translateY(0);
+    animation: flutuarSuave 4s ease-in-out infinite alternate;
 }
 
 .grade-pilares-institucionais {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 40px;
-    border-top: 1px solid #222222;
-    padding-top: 60px;
+}
+
+.pilar-bloco {
+    background-color: #0d0d0d;
+    border: 1px solid #222222;
+    padding: 40px;
+    transition: border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pilar-bloco:hover {
+    border-color: #ffffff;
 }
 
 .pilar-bloco h3 {
-    font-size: 1.2rem;
+    font-size: 1.3rem;
+    font-weight: 400;
     text-transform: uppercase;
     letter-spacing: 1px;
+    margin-top: 0;
     margin-bottom: 15px;
-    font-weight: 400;
 }
 
 .pilar-bloco p {
     color: #8f8f8f;
     font-size: 0.95rem;
-    line-height: 1.7;
+    line-height: 1.6;
     font-weight: 300;
-}
-
-@keyframes surgimentoSuaveGrade {
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-html,
-body,
-div,
-header,
-nav,
-main,
-h1,
-h2,
-h3,
-p,
-span,
-a,
-ul,
-ol,
-li,
-pre,
-code {
     margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+@keyframes flutuarSuave {
+    0% {
+        transform: translateY(0px);
+    }
+    100% {
+        transform: translateY(-20px);
+    }
 }

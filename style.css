@@ -71,7 +71,6 @@ body {
     display: flex;
     align-items: center;
     gap: 35px;
-
 }
 
 .nav-luxo a {
@@ -128,10 +127,21 @@ body {
     align-items: center;
     padding: 0 6%;
     position: relative;
-    background-image: url('https://i.pinimg.com/736x/8e/9d/7b/8e9d7b4cafe916a40bf9d77917e19a96.jpg');
+    overflow: hidden;
+}  
+
+.heroi-cinematico::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSSqfVC0eiUdrCcz6H7Blt0NRAsQ7xewkRvA&s');
     background-size: cover;
     background-position: center;
-}  
+    z-index: 1;
+}
 
 .heroi-overlay-gradiente {
     position: absolute;
@@ -139,12 +149,13 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(to right, rgba(0, 0, 0, 0.95) 30%, rgba(0, 0, 0, 0.4));
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.9) 35%, rgba(0, 0, 0, 0.4));
+    z-index: 2; 
 }
 
 .heroi-posicionamento-conteudo {
     position: relative;
-    z-index: 5;
+    z-index: 5; 
     max-width: 750px;
 }
 
@@ -152,23 +163,25 @@ body {
     font-size: 0.85rem;
     text-transform: uppercase;
     letter-spacing: 5px;
-    color: #8f8f8f;
+    color: #b0b0b0;
     display: block;
     margin-bottom: 15px;
 }
 
 .heroi-titulo-gigante {
     font-size: 4rem;
-    font-weight: 300;
-    letter-spacing: -1px;
-    line-height: 1.05;
+    font-weight: 400;
+    letter-spacing: 1px;
+    line-height: 1.1;
     margin-bottom: 25px;
+    color: #ffffff;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.6), 0 0 15px rgba(255, 255, 255, 0.45), 0 0 30px rgba(255, 255, 255, 0.2);
 }
 
 .heroi-descricao {
     font-size: 1.05rem;
     line-height: 1.7;
-    color: #8f8f8f;
+    color: #cccccc;
     margin-bottom: 45px;
     font-weight: 300;
 }
@@ -184,12 +197,16 @@ body {
     font-size: 0.8rem;
     font-weight: 600;
     letter-spacing: 3px;
+    position: relative;
     transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: pulsarBotaoLuxo 2.5s infinite ease-in-out;
 }
 
 .botao-luxo-magnetico:hover {
     background-color: #e5e5e5;
     transform: scale(1.02);
+    animation-play-state: paused;
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.4);
 }
 
 .secao-identidade-marca {
@@ -238,11 +255,16 @@ body {
 
 .secao-galeria-dinamica {
     padding: 100px 6%;
-    background-color: #000000;
+    position: relative;
+    background: linear-gradient(135deg, #000000, #302e2e, #000000, #292727, #292828);
+    background-size: 400% 400%;
+    animation: gradienteLiquido 12s ease infinite alternate;
 }
 
 .galeria-header {
     margin-bottom: 60px;
+    position: relative;
+    z-index: 2;
 }
 
 .galeria-header h2 {
@@ -250,17 +272,23 @@ body {
     font-weight: 300;
     letter-spacing: 4px;
     margin-bottom: 10px;
+    color: #ffffff;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
 }
 
 .galeria-header p {
-    color: #8f8f8f;
+    color: #e0e0e0;
     font-size: 0.95rem;
-    font-weight: 300;
+    font-weight: 400;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
 }
 
 .carrossel-cinematico-container {
     width: 100%;
     overflow: hidden;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
 }
 
 .carrossel-trilho-interno {
@@ -281,7 +309,6 @@ body {
     height: 100%;
     object-fit: cover;
     transform: scale(1.05);
-   
 }
 
 .slide-legenda-luxo {
@@ -290,14 +317,14 @@ body {
     left: 0;
     width: 100%;
     padding: 60px;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 40%, transparent);
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 50%, transparent);
 }
 
 .slide-categoria {
     font-size: 0.75rem;
     text-transform: uppercase;
     letter-spacing: 3px;
-    color: #8f8f8f;
+    color: #b0b0b0;
     display: block;
     margin-bottom: 10px;
 }
@@ -307,14 +334,42 @@ body {
     font-weight: 400;
     margin-bottom: 12px;
     letter-spacing: 1px;
+    color: #ffffff;
 }
 
 .slide-legenda-luxo p {
-    color: #8f8f8f;
+    color: #cccccc;
     font-size: 0.95rem;
     max-width: 550px;
     font-weight: 300;
     line-height: 1.6;
+}
+
+@keyframes gradienteLiquido {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes pulsarBotaoLuxo {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4);
+    }
+    50% {
+        transform: scale(1.025);
+        box-shadow: 0 0 20px 8px rgba(255, 255, 255, 0.2);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+    }
 }
 
 @keyframes revelacaoSuaveTexto {
@@ -343,22 +398,15 @@ body {
 }
 
 @keyframes loopImagensEstiloAba {
-
-    0%,
-    28% {
+    0%, 28% {
         transform: translateX(0);
     }
-
-    33.33%,
-    61% {
+    33.33%, 61% {
         transform: translateX(-33.3333%);
     }
-
-    66.66%,
-    94% {
+    66.66%, 94% {
         transform: translateX(-66.6666%);
     }
-
     100% {
         transform: translateX(0);
     }

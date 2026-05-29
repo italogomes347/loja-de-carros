@@ -1,5 +1,3 @@
-
-
 body {
     background-color: #000000;
     color: #ffffff;
@@ -73,7 +71,7 @@ body {
     display: flex;
     align-items: center;
     gap: 35px;
-    
+
 }
 
 .nav-luxo a {
@@ -365,7 +363,23 @@ body {
     }
 }
 
-html, body, div, header, nav, main, h1, h2, h3, p, span, a, ul, ol, li, pre, code {
+html,
+body,
+div,
+header,
+nav,
+main,
+h1,
+h2,
+h3,
+p,
+span,
+a,
+ul,
+ol,
+li,
+pre,
+code {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
